@@ -1,0 +1,24 @@
+directories:
+  output: release/${version}
+  buildResources: build
+appId: com.axel.galvanix
+productName: GalvaniX
+files:
+  - filter:
+      - dist
+      - dist-electron
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/GalvaniX.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  installerIcon: build/GalvaniX.ico
+  uninstallerIcon: build/GalvaniX.ico
+electronVersion: 43.2.0
